@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎵 Sorpresa del 7° Dicembre 🎵</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d2a4a 50%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Snowflakes and music notes animation */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        .floating-item {
+            position: absolute;
+            top: -10px;
+            font-size: 1em;
+            opacity: 0.7;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 620px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(199, 21, 133, 0.15);
+            text-align: center;
+            position: relative;
+            animation: fadeInScale 1s ease-out;
+            border: 4px solid #c71585;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .emoji-row {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: #b8860b;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .date {
+            color: #6a5a6e;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .special-badge {
+            background: linear-gradient(135deg, #c71585 0%, #a0125a 100%);
+            color: #ffffff;
+            padding: 12px 35px;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(199, 21, 133, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .music-divider {
+            font-size: 2.5em;
+            color: #b8860b;
+            margin: 25px 0;
+            animation: dance 1s ease-in-out infinite;
+        }
+
+        @keyframes dance {
+            0%, 100% {
+                transform: rotate(-10deg) scale(1);
+            }
+            50% {
+                transform: rotate(10deg) scale(1.1);
+            }
+        }
+
+        .voucher-box {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            border-radius: 25px;
+            padding: 40px 35px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 3px solid #d4a574;
+            position: relative;
+        }
+
+        .voucher-box::before {
+            content: "";
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+        }
+
+        .voucher-box h2 {
+            color: #b8860b;
+            font-size: 1.6em;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .voucher-box p {
+            color: #4a4a4a;
+            font-size: 1.4em;
+            line-height: 1.8;
+        }
+
+        .voucher-box .highlight {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: #a0125a;
+            font-weight: bold;
+        }
+
+        .voucher-box .subtitle {
+            color: #7a5a8a;
+            font-size: 1.1em;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .route-box {
+            background: linear-gradient(135deg, #fffbf0 0%, #fff5e6 100%);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border: 2px dashed #d4a574;
+        }
+
+        .route-box p {
+            color: #5a4a3a;
+            font-size: 1.2em;
+            line-height: 1.7;
+        }
+
+        .route-icon {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .rules-box {
+            background: linear-gradient(135deg, #f8f5fa 0%, #f0e8f5 100%);
+            border-radius: 20px;
+            padding: 25px 30px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+            border: 2px dashed #c9a0d4;
+            text-align: left;
+        }
+
+        .rules-box h3 {
+            color: #b8860b;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .rules-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-box li {
+            color: #4a4a5a;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .rules-box li:before {
+            content: "🎵";
+            position: absolute;
+            left: 0;
+            font-size: 1.1em;
+        }
+
+        .equalizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 6px;
+            height: 50px;
+            margin: 25px 0;
+        }
+
+        .bar {
+            width: 12px;
+            background: linear-gradient(to top, #c71585, #b8860b, #9a7bc4);
+            border-radius: 3px;
+            animation: equalize 0.8s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+        .bar:nth-child(6) { animation-delay: 0.3s; }
+        .bar:nth-child(7) { animation-delay: 0.2s; }
+        .bar:nth-child(8) { animation-delay: 0.1s; }
+        .bar:nth-child(9) { animation-delay: 0s; }
+
+        @keyframes equalize {
+            0%, 100% {
+                height: 15px;
+            }
+            50% {
+                height: 45px;
+            }
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #c9a0d4;
+            color: #6a5a6e;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .footer strong {
+            color: #b8860b;
+        }
+
+        /* Decorative elements */
+        .deco-top, .deco-bottom {
+            font-size: 2em;
+            color: #c71585;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 25px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .voucher-box p {
+                font-size: 1.2em;
+            }
+
+            .special-badge {
+                font-size: 1.1em;
+                padding: 10px 25px;
+            }
+
+            .rules-box li {
+                font-size: 1em;
+            }
+
+            .bar {
+                width: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Snowflakes and Music Notes -->
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.animationDuration = Math.random() * 3 + 5 + 's';
+            snowflake.style.opacity = Math.random() * 0.5 + 0.3;
+            snowflake.style.fontSize = Math.random() * 0.8 + 0.5 + 'em';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 8000);
+        }
+
+        function createMusicNote() {
+            const note = document.createElement('div');
+            note.classList.add('floating-item');
+            const notes = ['🎵', '🎶', '🎤', '⭐', '✨'];
+            note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+            note.style.left = Math.random() * 100 + '%';
+            note.style.animationDuration = Math.random() * 4 + 6 + 's';
+            note.style.opacity = Math.random() * 0.5 + 0.3;
+            note.style.fontSize = Math.random() * 0.8 + 0.6 + 'em';
+            document.body.appendChild(note);
+
+            setTimeout(() => {
+                note.remove();
+            }, 10000);
+        }
+
+        setInterval(createSnowflake, 400);
+        setInterval(createMusicNote, 600);
+    </script>
+
+    <div class="container">
+        <div class="header">
+            <div class="emoji-row">🎁 🎄 🎅🏼</div>
+            <div class="deco-top">✨ 🎵 ✨</div>
+            <h1>Sorpresa del 7° Dicembre</h1>
+            <div class="date">Casella N°7 del Calendario dell'Avvento</div>
+        </div>
+
+        <div class="special-badge">📻 DJ PER UN GIORNO 📻</div>
+
+        <div class="equalizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="voucher-box">
+            <h2>📻 Buono Radio📻</h2>
+            <p>Il comando dello stereo è solo tuo!</p>
+            <p class="highlight">CONTROLLO TOTALE DELLA MUSICA</p>
+            <p class="subtitle">per tutto il viaggio di ritorno 🚗</p>
+        </div>
+
+        <div class="route-box">
+            <div class="route-icon">🗺️🎶</div>
+            <p><strong>Tratta:</strong> Trento/Bolzano → Casa</p>
+            <p><strong>Data:</strong> Domenica 7, ritorno dai mercatini 🚗🎄</p>
+        </div>
+
+        <div class="music-divider">🎤</div>
+
+        <div class="rules-box">
+            <h3>📋 REGOLAMENTO DJ</h3>
+            <ul>
+                <li>Potere assoluto sulla playlist</li>
+                <li>Volume a tua discrezione (sì, anche alto!)</li>
+                <li>Neomelodica a squarciagola? Concesso (purtroppo)</li>
+                <li>Canto stonato obbligatorio</li>
+                <li>La passeggera accetterà tutto... in silenzio 🤐</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p><strong>Effetti collaterali:</strong> Possibile imbarazzo altrui 😅</p>
+            <p><strong>Dress code:</strong> Occhiali da sole da rockstar consigliati 😎</p>
+        </div>
+
+        <div class="deco-bottom">🎄 🎵 🎄</div>
+    </div>
+</body>
+</html>
